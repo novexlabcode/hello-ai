@@ -1,6 +1,7 @@
 # Hello, AI!
 
 AI explained twice: little games for kids, and interview notes for grown-ups. Every topic flips between the two sides.
+GitHub page: https://novexlabcode.github.io/hello-ai/
 
 ## Add or change a topic
 
