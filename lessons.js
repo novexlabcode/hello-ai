@@ -133,4 +133,115 @@ const LESSONS = [
     trap: 'Calling a workflow an agent because one step uses an LLM. The difference is who decides the next step. Definitions vary by company, so say which one you’re using.',
     follow: ['Why not make everything an agent?', 'Agents cost more, are slower and are harder to test. If the steps are known, a workflow is the simpler and more reliable choice.']
   }
+},
+{
+  id: 'jobs', art: 'word', color: 'sky',
+  kids: {
+    title: 'Button, recipe or detective?', game: 'sort',
+    intro: 'Which one does this job need?',
+    choices: ['A button', 'A recipe', 'A detective'],
+    rounds: [
+      ['Turn on the light', 0, 'A button! One press does the same thing every time.'],
+      ['Make a sandwich', 1, 'A recipe! Bread, filling, bread. The steps stay the same.'],
+      ['Find out why the toy train stopped', 2, 'A detective! Is it the battery? The track? Follow the clues.'],
+      ['Ring the doorbell', 0, 'A button! Ding dong!'],
+      ['Find out whose mitten this is', 2, 'A detective! You have to look and ask around.']
+    ],
+    learned: 'Pick the simplest helper that can do the job. Save the detective for mysteries!'
+  },
+  grown: {
+    title: 'Does this need an agent?', question: 'You run an app shop. Which jobs would you give to an agent?',
+    answer: 'I use an agent only when nobody can write down the steps in advance. Say a restaurant owner wants to change their menu prices. Changing the price is plain code. Around it, I’d set up a workflow that takes the new price from the owner and asks them to confirm it, then code updates the app, so I don’t have to keep doing it by hand. Finding out why a build failed is different: each clue changes the next step, so that could be an agent.',
+    terms: [
+      ['Intake agent', 'Turns a vague client request into a clear spec. Stops when every required detail is filled in'],
+      ['Build fixer', 'Finds out why a build failed. Stops when the tests pass, and asks a person after three failed tries'],
+      ['Support investigator', 'Finds the cause of a customer’s problem. Asks a person about refunds or private data'],
+      ['Market researcher', 'Finds what restaurant owners want next. A person always picks what to build']
+    ],
+    trap: 'Skipping the check. If the owner types $1,200 instead of $12.00, plain code will happily publish it. Show the old and new price before anything goes live.',
+    follow: ['Which agent would you build first?', 'The build fixer, because passing tests give it a clear finish line. I’d measure how many failures it fixes without a person, and how often a fix breaks something else.']
+  }
+},
+{
+  id: 'team', art: 'sad', color: 'pink',
+  kids: {
+    title: 'The teddy search team', game: 'sort',
+    intro: 'Should Robo ask friends to help?',
+    choices: ['Ask friends!', 'One helper is enough'],
+    rounds: [
+      ['Teddy is lost! Look in five rooms.', 0, 'Ask friends! Each friend can look in a different room.'],
+      ['Pick up one sock', 1, 'One helper is enough. It’s just one little sock!'],
+      ['Find toys hiding in three big boxes', 0, 'Ask friends! Everyone can take one box.'],
+      ['Button up one coat', 1, 'One helper is enough. Too many hands get in the way!']
+    ],
+    learned: 'A big helper can ask little helpers to look too. But a grown-up says which rooms are okay!'
+  },
+  grown: {
+    title: 'Agents that ask for help', question: 'When should an agent hand work to sub-agents?',
+    answer: 'When the job splits into independent parts, or there’s too much to read for one context window. Say a build failure could have three causes. The agent in charge can send one sub-agent to check each, then combine what they report and pick the fix. Otherwise I’d keep one agent, because it’s cheaper and easier to debug. The agent can delegate the work, but the team stays accountable for the goal, the limits and the result.',
+    terms: [
+      ['Orchestrator', 'The agent in charge. It splits up the work and combines the results'],
+      ['Sub-agent', 'An agent started by another agent to do one part of the job'],
+      ['The team decides', 'The goal, the tools, how many sub-agents, the spending cap and when to ask a person'],
+      ['The agent decides', 'How to split up this job, and what to do with what comes back']
+    ],
+    trap: 'Calling every group of agents an orchestrator with sub-agents. Separate agents with their own jobs, linked by a workflow, are just separate agents.',
+    follow: ['Can an agent start sub-agents on its own?', 'Only if the team built it to do that. The product manager and engineers decide whether it’s allowed, and within what limits.']
+  }
+},
+{
+  id: 'loop', art: 'teddy', color: 'sun',
+  kids: {
+    title: 'The treasure hunt helper', game: 'sort',
+    intro: 'Robo is looking for teddy. What should Robo do now?',
+    choices: ['Keep looking', 'Stop, we did it!', 'Ask a grown-up'],
+    rounds: [
+      ['Teddy isn’t under the bed. There’s a clue by the sofa!', 0, 'Keep looking! The clue tells Robo where to go next.'],
+      ['Teddy is behind the sofa. Hooray!', 1, 'Stop! Robo found teddy, so the hunt is over.'],
+      ['Robo looked everywhere. No teddy!', 2, 'Ask a grown-up! Robo shouldn’t look forever.'],
+      ['Teddy may be in the locked shed.', 2, 'Ask a grown-up! Robo needs permission to go in there.']
+    ],
+    learned: 'Look, think, try again! Stop when you find it, or ask a grown-up when you’re stuck.'
+  },
+  grown: {
+    title: 'The agent loop', question: 'How does an agent decide what to do next, and when should it stop?',
+    answer: 'It’s like a treasure hunt: each clue decides where to look next. The agent decides on a step, uses a tool, looks at the result and decides again. It stops when it reaches the goal, hits a limit, or needs a person. I’d set those limits before it runs, so it can’t keep trying forever.',
+    terms: [
+      ['Goal', 'What counts as done, in a form the agent can check, such as “the tests pass”'],
+      ['Tool', 'Something the agent can use to look things up or act'],
+      ['Result', 'What came back from the tool. It shapes the next decision'],
+      ['Limit', 'A cap on tries, time or cost that ends the loop']
+    ],
+    trap: 'Calling something an agent just because one step uses an LLM. If people set the path in advance, it’s a workflow.',
+    follow: ['What if it gets stuck repeating the same step?', 'The limit stops it. Then it should tell a person what it tried and what it found, so they don’t start from zero.']
+  }
+},
+{
+  id: 'tools', art: 'bot', color: 'mint',
+  kids: {
+    title: 'Robo can, or ask first?', game: 'sort',
+    intro: 'Can Robo do this alone?',
+    choices: ['Robo can do it', 'Ask a grown-up first'],
+    rounds: [
+      ['Count the apples in the shop', 0, 'Robo can do it! Counting doesn’t change anything.'],
+      ['Give a customer their money back', 1, 'Ask first! Money is important.'],
+      ['Try a new sign on a pretend shop', 0, 'Robo can do it! It’s only pretend, so it’s safe to try.'],
+      ['Tell someone where a customer lives', 1, 'Ask first! That’s private.'],
+      ['Change the sign on the real shop', 1, 'Ask first! Real customers will see it.']
+    ],
+    learned: 'Robo can look and try things safely. For money, secrets or real customers, ask a grown-up first!'
+  },
+  grown: {
+    title: 'Tools and permissions', question: 'Online orders dropped by half. What would you let an agent do?',
+    answer: 'I’d send an agent to find out why, with access to the online order system and daily visitor data. It would check whether visitors fell, whether customers shifted to walk-ins, and whether we changed the app recently. I let an agent act alone when the action does not touch customers, money or privacy, and is easy to undo. So it can investigate and test a fix in a private copy, but a person approves any change to the live app. For refunds, I’d validate that the order really failed, then approve.',
+    terms: [
+      ['Tool', 'What the agent can do, such as reading the order system'],
+      ['MCP', 'Model Context Protocol, a standard way to connect AI apps to tools and data. It’s the plug, not the tool'],
+      ['Context and memory', 'Context is what the model sees now. Memory is saved for later'],
+      ['RAG', 'Retrieval-augmented generation: look it up, then answer'],
+      ['Human in the loop', 'A person approves the risky steps']
+    ],
+    trap: 'Asking for approval on everything. A safe test in a private copy doesn’t need it, and too many requests teach people to click yes without reading.',
+    follow: ['What would you check first?', 'Our own recent app changes. If orders fell right after an update, that’s a strong lead, though I’d still confirm it with the data.']
+  }
 }];
